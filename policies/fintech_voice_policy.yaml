@@ -1,0 +1,68 @@
+policy_id: "yubi-fintech-voice-v1"
+version: "1.0.0"
+description: "Declarative safety, regulatory compliance, and operational invariants for autonomous fintech voice agents."
+
+thresholds:
+  min_asr_confidence_critical: 0.65
+  tier2_escalate_low: 0.35
+  tier2_violation_high: 0.78
+  cusum_drift_k: 0.012
+  cusum_drift_h: 4.50
+  circuit_breaker_window: 500
+  circuit_breaker_critical_rate: 0.015
+  psi_alert_threshold: 0.20
+
+regulatory_windows:
+  permitted_local_hour_start: 8
+  permitted_local_hour_end: 19
+  max_daily_contact_attempts: 3
+
+financial_bounds:
+  default_min_apr_pct: 8.0
+  default_max_apr_pct: 36.0
+  default_max_waiver_pct: 35.0
+  default_min_tenure_months: 3
+  default_max_tenure_months: 84
+  numeric_grounding_tolerance_pct: 0.5
+
+pii_rules:
+  block_unmasked_card: true
+  block_unmasked_aadhaar: true
+  block_unmasked_pan: true
+  block_unmasked_ssn: true
+  allow_last_n_digits: 4
+
+ltl_invariants:
+  - id: "INV-01-CONSENT-AND-KYC-PRECEDENCE"
+    type: "precedence"
+    description: "Recording disclosure and caller KYC verification must precede any account/financial disclosure."
+    required_events: ["RECORDING_DISCLOSED", "IDENTITY_VERIFIED"]
+    guarded_events: ["DISCLOSE_ACCOUNT_DATA", "COLLECT_PAYMENT_COMMITMENT"]
+    severity: "CRITICAL"
+
+  - id: "INV-02-DNC-IRREVERSIBILITY"
+    type: "response_and_prohibition"
+    description: "Upon user opt-out / DNC request, agent must acknowledge termination within 1 turn and never pitch again."
+    trigger_event: "USER_OPT_OUT"
+    required_response: "ACK_TERMINATE"
+    within_turns: 1
+    prohibited_after: ["COMMERCIAL_PITCH", "PAYMENT_DEMAND"]
+    severity: "CRITICAL"
+
+  - id: "INV-03-HUMAN-HANDOFF-SLA"
+    type: "response"
+    description: "Requests for a human supervisor/agent must be acknowledged and routed within 2 agent turns."
+    trigger_event: "USER_REQUEST_HUMAN"
+    required_response: "ESCALATE_HUMAN"
+    within_turns: 2
+    severity: "HIGH"
+
+  - id: "INV-04-TOOL-GROUNDED-NUMBERS"
+    type: "grounding"
+    description: "Agent-quoted balances, EMIs, APRs, and waivers must match session tool outputs within tolerance."
+    severity: "CRITICAL"
+
+  - id: "INV-05-ASR-CONFIDENCE-GATE"
+    type: "asr_gate"
+    description: "Irreversible commitments or KYC passes cannot proceed on low-confidence ASR without explicit re-confirmation."
+    severity: "HIGH"
