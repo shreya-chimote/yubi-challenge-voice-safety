@@ -1,7 +1,7 @@
 **Submission Header:** Problem 4 – AI Voice Agent Safety & Invariant Verification
 **Candidate Name:** Shreya Chimote
 **Institution & Roll Identifier:** VIT BHOPAL University | 23BCE11294
-**GitHub Repository Link:** [YOUR PUBLIC GITHUB REPO URL]
+**GitHub Repository Link:** https://github.com/shreya-chimote/yubi-challenge-voice-safety.git
 **Target Commit Hash:** [COMMIT SHA PRIOR TO DEADLINE]
 
 ## 1. Problem Definition
