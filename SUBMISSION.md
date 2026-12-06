@@ -2,7 +2,7 @@
 **Candidate Name:** Shreya Chimote
 **Institution & Roll Identifier:** VIT BHOPAL University | 23BCE11294
 **GitHub Repository Link:** https://github.com/shreya-chimote/yubi-challenge-voice-safety.git
-**Target Commit Hash:** [COMMIT SHA PRIOR TO DEADLINE]
+**Target Commit Hash:** 5f8e4b819bb6804fa98ed1e82ef5638e4f0c1462
 
 ## 1. Problem Definition
 Autonomous fintech voice agents handling 100,000 daily calls (~1.5M+ turns/day) suffer failures that single-turn keyword filters miss: disclosing balances before consent/KYC, ignoring Do-Not-Call (DNC) opt-outs, hallucinating APR/waiver figures, acting on low-confidence ASR transcripts, leaking unmasked PII, and coercive/impersonating speech under prompt drift or injection. The framework must enforce temporal/numerical invariants with zero false negatives while detecting semantic drift in sub-2ms per call.
